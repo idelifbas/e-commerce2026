@@ -21,12 +21,13 @@ const HomePage = () => {
 
       {/* 4. Klasik Ürün Slider alanı */}
       <ClassicCarousel />
-n de
+
       { /* 5. Kampanya / Tanıtım Bandı */ }
       <PromoBanner />
 
       { /* 6. Öne Çıkan Blog Yazıları (Featured Posts) bölümü */ }
       <FeaturedPosts />
+      
     </div>
   );
 };

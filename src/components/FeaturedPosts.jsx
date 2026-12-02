@@ -1,9 +1,9 @@
 import React from 'react';
 import { AlarmClock, AreaChart, ChevronRight } from 'lucide-react';
-// Görsellerini eklediğinde import satırlarını açabilirsin:
-// import post1Img from '../assets/blog-1.jpg';
-// import post2Img from '../assets/blog-2.jpg';
-// import post3Img from '../assets/blog-3.jpg';
+
+import post1Img from '../assets/pictures/blog-1.jpg';
+import post2Img from '../assets/pictures/blog-2.jpg';
+import post3Img from '../assets/pictures/blog-3.jpg';
 
 // Öne çıkan blog/yazı kartları bölümü (desktop-blog-3)
 const FeaturedPosts = ({ onSelectPost }) => {
@@ -18,7 +18,7 @@ const FeaturedPosts = ({ onSelectPost }) => {
         'We focus on ergonomics and meeting you where you work. It’s only a keystroke away.',
       date: '22 April 2021',
       commentsCount: 10,
-      image: '',
+      image: post1Img,
     },
     {
       id: 2,
@@ -29,7 +29,7 @@ const FeaturedPosts = ({ onSelectPost }) => {
         'We focus on ergonomics and meeting you where you work. It’s only a keystroke away.',
       date: '22 April 2021',
       commentsCount: 10,
-      image: '',
+      image: post2Img,
     },
     {
       id: 3,
@@ -40,7 +40,7 @@ const FeaturedPosts = ({ onSelectPost }) => {
         'We focus on ergonomics and meeting you where you work. It’s only a keystroke away.',
       date: '22 April 2021',
       commentsCount: 10,
-      image: '',
+      image: post3Img,
     },
   ];
 
