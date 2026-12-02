@@ -43,7 +43,7 @@ const ClassicCarousel = ({ onAddToCart }) => {
 
   return (
     <section className="relative w-full min-h-[560px] md:min-h-[620px] bg-[#23856D] text-white overflow-hidden flex items-center py-12">
-      {/* Ana içerik konteyneri */}
+      {/* Ana içerik*/}
       <div className="w-full max-w-[1050px] mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-12 items-center gap-8">
         {/* Sol kolon: metinler, fiyat ve ADD TO CART butonu */}
         <div className="md:col-span-6 flex flex-col items-start gap-6 pb-8 md:pb-12 z-10">

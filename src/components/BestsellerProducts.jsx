@@ -1,22 +1,29 @@
 import React from 'react';
 import ProductCard from './ProductCard';
 
-// Çok Satan Ürünler (Bestseller Products) bölümü: başlık ve 8'li ürün ızgarasını barındırır
+const imageModules = import.meta.glob('../assets/products/product-*.jpg', {
+  eager: true,
+  import: 'default',
+});
+
+const productImages = Object.keys(imageModules)
+  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+  .map((key) => imageModules[key]);
+
+// Çok Satan Ürünler (Bestseller Products) bölümü: başlık ve 8'li ürün yapısı
 const BestsellerProducts = () => {
-  // Tek tek 8 obje yazmak yerine Array.from ile 8 adet ürün verisi üretir
-  const products = Array.from({ length: 8 }, (_, index) => ({
+  const products = productImages.map((img, index) => ({
     id: index + 1,
     title: 'Graphic Design',
     department: 'English Department',
     oldPrice: '$16.48',
     price: '$6.48',
-    image: '', // İlgili ürün görselini buraya import edip bağlayabilirsin
+    image: img,
   }));
 
   return (
     <section className="w-full bg-white py-20 px-6">
       <div className="max-w-[1050px] mx-auto flex flex-col gap-12">
-        {/* Bölüm başlığı, alt başlık ve kısa açıklama */}
         <div className="flex flex-col items-center text-center gap-2.5">
           <h4 className="text-xl font-normal tracking-[0.2px] text-[#737373]">
             Featured Products
