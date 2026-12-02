@@ -1,6 +1,5 @@
 import React from 'react';
-// Görselini eklediğinde import satırını açabilirsin:
-// import promoBannerImg from '../assets/neural-universe.png';
+import promoBannerImg from '../assets/neural.jpg';
 
 // Kampanya / tanıtım bandı bileşeni (sol görsel, sağ başlık ve aksiyon butonları)
 const PromoBanner = ({ onBuyNow, onReadMore }) => {
@@ -10,10 +9,11 @@ const PromoBanner = ({ onBuyNow, onReadMore }) => {
       <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 pt-10 md:pt-0 grid grid-cols-1 md:grid-cols-12 items-center gap-8 md:gap-10">
         {/* Sol kolon: görsel alanı */}
         <div className="md:col-span-6 flex justify-center md:justify-start items-end self-end">
-          {/* Görsel hazır olduğunda src alanına bağlayabilirsin */}
-          <div className="w-full max-w-[630px] h-[440px] md:h-[620px] flex items-center justify-center text-sm text-[#737373] bg-[#FAFAFA] border border-gray-100">
-            Tanıtım Görseli
-          </div>
+          <img
+            src={promoBannerImg}
+            alt="Tanıtım Görseli"
+            className="w-full max-w-[630px] h-[440px] md:h-[620px] object-cover"
+          />
         </div>
 
         {/* Sağ kolon: sezon etiketi, başlık, açıklama ve aksiyon butonları */}

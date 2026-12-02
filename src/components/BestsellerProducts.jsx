@@ -1,16 +1,24 @@
 import React from 'react';
 import ProductCard from './ProductCard';
 
-// Çok Satan Ürünler (Bestseller Products) bölümü: başlık ve 8'li ürün ızgarasını barındırır
+const imageModules = import.meta.glob('../assets/products/product-*.jpg', {
+  eager: true,
+  import: 'default',
+});
+
+const productImages = Object.keys(imageModules)
+  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+  .map((key) => imageModules[key]);
+
+// Çok Satan Ürünler (Bestseller Products) bölümü: başlık ve 8'li ürün yapısı
 const BestsellerProducts = () => {
-  // Tek tek 8 obje yazmak yerine Array.from ile 8 adet ürün verisi ürettik
-  const products = Array.from({ length: 8 }, (_, index) => ({
+  const products = productImages.map((img, index) => ({
     id: index + 1,
     title: 'Graphic Design',
     department: 'English Department',
     oldPrice: '$16.48',
     price: '$6.48',
-    image: '', 
+    image: img,
   }));
 
   return (
