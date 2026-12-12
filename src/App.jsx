@@ -5,6 +5,15 @@ import PageContent from './layout/PageContent';
 import Footer from './layout/Footer';
 import HomePage from './pages/HomePage';
 import ShopCardsPage from './pages/ShopCardsPage';
+import ProductListPage from './pages/ProductListPage';
+import ProductDetailPage from './pages/ProductDetailPage';
+import {
+  bestsellerProductsData as products,
+  editorsPickData as categories,
+  productsData,
+} from './data/contentData';
+
+import ContactPage from './pages/ContactPage';
 
 // useNavigate hook'u BrowserRouter içinde çalıştığı için rotaları ayrı bileşende tutuyoruz
 const AppRoutes = () => {
@@ -23,7 +32,27 @@ const AppRoutes = () => {
         path="/shop-card"
         element={<ShopCardsPage onSelectCard={handleSelectCard} />}
       />
+      <Route
+        path="/shop/:category"
+        element={
+          <ProductListPage products={products} categories={categories} />
+        }
+      />
+      <Route
+        path="/product/:id"
+        element={<ProductDetailPage products={productsData} />}
+      />
+
+      <Route 
+        path="/contact" 
+        element={<ContactPage />} 
+      />
+
+
     </Routes>
+    
+
+    
   );
 };
 

@@ -1,117 +1,67 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-//Verileri doğrudan contentData dosyasından alıyoruz
-import { shopCardsData } from '../data/contentData';
+import React from "react";
+import { shopPageCardsData } from "../data/contentData";
 
-// Dışarıdan isteğe bağlı `cards` ve `isLoading` prop'ları alabilen Shop Cards bölümü
-const ShopCardsPage = ({ cards: initialCards, isLoading: externalLoading }) => {
-  // Ekranda render edilecek kart listesi state'i
-  const [cards, setCards] = useState(
-    Array.isArray(initialCards) ? initialCards : []
-  );
+const ShopCardsPage = ({ cards, onSelectCard }) => {
+  const items = (
+    Array.isArray(cards) && cards.length > 0
+      ? cards
+      : Array.isArray(shopPageCardsData)
+      ? shopPageCardsData
+      : []
+  ).slice(0, 4);
 
-  // Dışarıdan isLoading gelirse onu kullan; gelmezse başlangıç verisi var mı diye bak
-  const [isLoading, setIsLoading] = useState(
-    externalLoading ?? !initialCards?.length
-  );
-
-  useEffect(() => {
-    setIsLoading(true);
-
-    // Dışarıdan dolu bir `cards` dizisi gönderildiyse onu önceliklendir, yoksa `shopCardsData` kullan
-    const sourceCards =
-      Array.isArray(initialCards) && initialCards.length > 0
-        ? initialCards
-        : shopCardsData;
-
-    setCards(Array.isArray(sourceCards) ? sourceCards : []);
-    setIsLoading(false);
-  }, [initialCards]);
-
-  // Veri yüklenirken iki sütunlu iskelet alanı gösterilir
-  if (isLoading) {
-    return (
-      <section className="w-full max-w-[1440px] mx-auto bg-white">
-        <div className="grid grid-cols-1 md:grid-cols-2">
-          {[0, 1].map((idx) => (
-            <div
-              key={idx}
-              className="h-[300px] bg-[#EAEAEA] animate-pulse"
-            />
-          ))}
-        </div>
-      </section>
-    );
-  }
-
-  // Gösterilecek kart yoksa bileşen boş döner
-  if (!cards.length) {
-    return null;
-  }
+  const handleCardClick = (card) => {
+    if (typeof onSelectCard === "function") {
+      onSelectCard(card);
+    }
+  };
 
   return (
-    <section className="w-full max-w-[1440px] mx-auto bg-white">
-      {/* Masaüstünde yan yana iki eşit sütun (1440x300 bandına uygun) */}
-      <div className="grid grid-cols-1 md:grid-cols-2">
-        {cards.map((card, index) => {
-          // Farklı veri şekillerine karşı güvenli alan okuma
-          const imageSrc = card.imageUrl ?? card.image;
-          const targetLink = card.link ?? '/shop';
+    <section className="w-full bg-[#FAFAFA] py-12">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {items.map((card, index) => {
+            const title = card.title || card.label || "SHOP";
+            const imgSrc = card.imageUrl || card.image;
 
-          // Yalnızca "Elements Style" başlığını iki satıra (Elements / Style) ayırıyoruz
-          const isElementsStyle = card.title === 'Elements Style';
-          const [firstWord, ...restWords] = (card.title ?? '').split(' ');
-
-          return (
-            <article
-              key={card.id ?? index}
-              className="relative w-full h-[300px] overflow-hidden bg-[#F5F5F5] group"
-            >
-              {/* Arka plan / kart görseli */}
-              {imageSrc ? (
-                <img
-                  src={imageSrc}
-                  alt={card.title}
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-sm text-[#737373]">
-                  Kart Görseli
-                </div>
-              )}
-
-              {/* Görselin üzerine binen, sağa dayalı metin ve bağlantı bloğu */}
-              <div className="relative z-10 h-full -mt-[300px] flex flex-col justify-center items-end pr-6 md:pr-10 pl-[45%] text-right text-[#252B42] gap-2">
-                {/* Üst alt-başlık  h6: ör. "Ends Today", "Your Space") */}
-                {card.subtitle && (
-                  <h6 className="text-xs font-bold leading-4 tracking-[0.2px] text-[#737373]">
-                    {card.subtitle}
-                  </h6>
+            return (
+              <button
+                key={card.id ?? index}
+                type="button"
+                onClick={() => handleCardClick(card)}
+                className="relative h-[260px] sm:h-[300px] lg:h-[330px] w-full overflow-hidden bg-[#E5E5E5] text-white group cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#23A6F0]"
+              >
+                {imgSrc ? (
+                  <img
+                    src={imgSrc}
+                    alt={title}
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-[#737373]" />
                 )}
 
-                {/* Ana başlık  "Elements Style" alt alta iki satır, diğerleri tek satır */}
-                <h2 className="whitespace-normal text-3xl md:text-4xl lg:text-[42px] font-bold leading-tight tracking-[0.2px] text-[#252B42]">
-                  {isElementsStyle && restWords.length > 0 ? (
-                    <>
-                      {firstWord}
-                      <br />
-                      {restWords.join(' ')}
-                    </>
-                  ) : (
-                    card.title
+                <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors flex flex-col items-center justify-center gap-2 px-4 text-center">
+                  {card.subtitle && (
+                    <span className="text-xs font-bold uppercase tracking-[0.2px] text-white/90">
+                      {card.subtitle}
+                    </span>
                   )}
-                </h2>
 
-                <Link
-                  to={targetLink}
-                  className="mt-1 text-xs font-bold leading-4 tracking-[0.2px] text-[#252B42] hover:text-[#23A6F0] transition-colors"
-                >
-                  {card.ctaText ?? 'Explore Items'}
-                </Link>
-              </div>
-            </article>
-          );
-        })}
+                  <span className="text-2xl font-bold uppercase tracking-[0.1px] drop-shadow-sm">
+                    {title}
+                  </span>
+
+                  {card.ctaText && (
+                    <span className="mt-1 inline-block border border-white/80 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2px] text-white group-hover:bg-white group-hover:text-[#252B42] transition-colors">
+                      {card.ctaText}
+                    </span>
+                  )}
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
