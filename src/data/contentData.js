@@ -11,6 +11,11 @@ import promoBannerImg from "../assets/neural.jpg";
 import post1Img from "../assets/pictures/blog-1.jpg";
 import post2Img from "../assets/pictures/blog-2.jpg";
 import post3Img from "../assets/pictures/blog-3.jpg";
+import mainOutfitImg from "../assets/products/product-1.jpg"; 
+import detailTopImg from "../assets/products/product-2.jpg"; 
+import detailPantsImg from "../assets/products/product-3.jpg"; 
+import detailAccessoriesImg from "../assets/products/product-4.jpg"; 
+
 
 // Ürün görsellerini dosya adına göre (product-1 ... product-8) sıralı diziye çevirir
 const productImageModules = import.meta.glob("../assets/products/product-*.jpg", {
@@ -47,7 +52,7 @@ export const heroSlidesData = [
   },
 ];
 
-// EditorsPick bileşeninin beklediği isimle hizalandı
+// EditorsPick
 export const editorsPickData = [
   {
     id: "men",
@@ -83,7 +88,7 @@ export const editorsPickData = [
   },
 ];
 
-// BestsellerProducts bileşeni için ürün listesi
+// BestsellerProducts 
 export const bestsellerProductsData = productImages.map((img, index) => ({
   id: index + 1,
   title: "Graphic Design",
@@ -96,7 +101,7 @@ export const bestsellerProductsData = productImages.map((img, index) => ({
   stock: 15,
 }));
 
-// ClassicCarousel bileşeninin beklediği isimle hizalandı
+// ClassicCarousel 
 export const classicCarouselData = [
   {
     id: 1,
@@ -171,24 +176,107 @@ export const featuredPostsData = [
   },
 ];
 
-// Shop Cards (desktop-shop-cards-3) bölümü için veri setleri
-export const shopCardsData = [
+// Shop Cards 
+export const shopPageCardsData = [
   {
-    id: "elements-style",
+    id: "men",
     subtitle: "Ends Today",
-    title: "Elements Style",
+    title: "MEN",
     ctaText: "Explore Items",
-    link: "/shop/elements-style",
-    imageUrl:
-      "https://www.figma.com/api/mcp/asset/a0291812-65a9-4b89-bdc4-a94732ab8ef4?fuid=1708696620097751481",
+    link: "/shop/men",
+    imageUrl: menImg,
   },
   {
-    id: "unique-life",
+    id: "women",
     subtitle: "Your Space",
-    title: "Unique Life",
+    title: "WOMEN",
     ctaText: "Explore Items",
-    link: "/shop/unique-life",
-    imageUrl:
-      "https://www.figma.com/api/mcp/asset/df465a8b-6c4e-4269-8e72-7614072f820c?fuid=1708696620097751481",
+    link: "/shop/women",
+    imageUrl: womenImg,
+  },
+  {
+    id: "accessories",
+    subtitle: "Ends Today",
+    title: "ACCESSORIES",
+    ctaText: "Explore Items",
+    link: "/shop/accessories",
+    imageUrl: accessoriesImg,
+  },
+  {
+    id: "kids",
+    subtitle: "Your Space",
+    title: "KIDS",
+    ctaText: "Explore Items",
+    link: "/shop/kids",
+    imageUrl: kidsImg,
   },
 ];
+export const productsData = bestsellerProductsData.map((item, idx) => {
+  if (item.id === 1) {
+    return {
+      ...item,
+      category: "women",
+      image: mainOutfitImg,
+      images: [
+        mainOutfitImg,
+        detailTopImg,
+        detailPantsImg,
+        detailAccessoriesImg,
+      ],
+      colors: ["#23A6F0", "#2DC071", "#E77C40", "#252B42"],
+      description:
+        "Met minim Mollie non desert Alamo est sit cliquey dolor do met sent.",
+    };
+  }
+
+  // Diğer ürünler için sıradaki görsellerden çoklu galeri oluşturur (en az 2-3 görsel)
+  const fallbackGallery = [
+    item.imageUrl,
+    productImages[(idx + 1) % productImages.length],
+    productImages[(idx + 2) % productImages.length],
+  ].filter(Boolean);
+
+  return {
+    ...item,
+    category: ["men", "women", "accessories", "kids"][idx % 4],
+    image: item.imageUrl,
+    images: [...new Set(fallbackGallery)],
+  };
+});
+
+
+
+export const contactPageData = {
+  backgroundImageUrl:
+    "https://images.unsplash.com/photo-1556741533-411cf82e4e2d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDE%3D",
+  offices: [
+    {
+      city: "Paris",
+      addressLine1: "1901 Thorn ridge Cir.",
+      addressLine2: "75000 Paris",
+      phone: "Phone : +451 215 215",
+      fax: "Fax : +451 215 215",
+    },
+    {
+      city: "New York",
+      addressLine1: "2715 Ash Dr. San Jose,",
+      addressLine2: "75000 Paris",
+      phone: "Phone : +451 215 215",
+      fax: "Fax : +451 215 215",
+    },
+    {
+      city: "Berlin",
+      addressLine1: "4140 Parker Rd.",
+      addressLine2: "75000 Paris",
+      phone: "Phone : +451 215 215",
+      fax: "Fax : +451 215 215",
+    },
+    {
+      city: "London",
+      addressLine1: "3517 W. Gray St. Utica,",
+      addressLine2: "75000 Paris",
+      phone: "Phone : +451 215 215",
+      fax: "Fax : +451 215 215",
+    },
+  ],
+};
