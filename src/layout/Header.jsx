@@ -62,7 +62,7 @@ const Header = () => {
             <img src={facebookIcon} alt="Facebook" className="w-4 h-4 brightness-0 invert"/>
           </a>
           <a
-            href="#twitter"n de
+            href="#twitter"
             aria-label="Twitter"
             className="hover:opacity-80 transition-opacity"
           >
@@ -119,7 +119,7 @@ const Header = () => {
             Home
           </Link>
           <Link
-            to="/shop"
+            to="/shop-card"
             onClick={() => setMobileMenuOpen(false)}
             className="hover:text-[#252B42] transition-colors"
           >

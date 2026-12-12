@@ -1,25 +1,52 @@
-import React from 'react';
+// components/BestsellerProducts.jsx
+import React, { useEffect, useState } from 'react';
 import ProductCard from './ProductCard';
+import { bestsellerProductsData } from '../data/contentData';
 
-const imageModules = import.meta.glob('../assets/products/product-*.jpg', {
-  eager: true,
-  import: 'default',
-});
+const BestsellerProducts = ({ products: initialProducts }) => {
+  const [products, setProducts] = useState(
+    Array.isArray(initialProducts) ? initialProducts : []
+  );
+  const [isLoading, setIsLoading] = useState(!initialProducts?.length);
+  const [error, setError] = useState(null);
 
-const productImages = Object.keys(imageModules)
-  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-  .map((key) => imageModules[key]);
+  useEffect(() => {
+    setIsLoading(true);
+    setError(null);
 
-// Çok Satan Ürünler (Bestseller Products) bölümü: başlık ve 8'li ürün yapısı
-const BestsellerProducts = () => {
-  const products = productImages.map((img, index) => ({
-    id: index + 1,
-    title: 'Graphic Design',
-    department: 'English Department',
-    oldPrice: '$16.48',
-    price: '$6.48',
-    image: img,
-  }));
+    try {
+      const sourceData =
+        Array.isArray(initialProducts) && initialProducts.length > 0
+          ? initialProducts
+          : bestsellerProductsData;
+
+      setProducts(Array.isArray(sourceData) ? sourceData : []);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [initialProducts]);
+
+  if (isLoading) {
+    return (
+      <section className="w-full bg-white py-20 px-6">
+        <div className="max-w-[1050px] mx-auto text-center text-sm text-[#737373]">
+          Ürünler yükleniyor...
+        </div>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="w-full bg-white py-20 px-6">
+        <div className="max-w-[1050px] mx-auto text-center text-sm text-red-600">
+          Ürünler yüklenirken bir hata oluştu.
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="w-full bg-white py-20 px-6">
@@ -36,10 +63,12 @@ const BestsellerProducts = () => {
           </p>
         </div>
 
-        {/* Masaüstünde 4 sütunlu (8 ürün için 2 satırlık) ürün kartı ızgarası */}
         <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-[30px] gap-y-12">
-          {products.map((product) => (
-            <ProductCard key={product.id} {...product} />
+          {products.map((product, index) => (
+            <ProductCard
+              key={product.id ?? index}
+              product={product}
+            />
           ))}
         </div>
       </div>

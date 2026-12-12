@@ -1,34 +1,63 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import classicProductImg from '../assets/klasik-slide.png';
+import { classicCarouselData } from '../data/contentData';
+
+// Fiyatı sayısal geldiğinde "$16.48" formatına çeviren yardımcı fonksiyon
+const formatPrice = (price) => {
+  if (typeof price === 'number' && !Number.isNaN(price)) {
+    return `$${price.toFixed(2)}`;
+  }
+  return price ?? '';
+};
 
 // Klasik ürün tanıtım slider bileşeni (yeşil alan)
-const ClassicCarousel = ({ onAddToCart }) => {
+const ClassicCarousel = ({
+  slides: initialSlides,
+  isLoading: externalLoading,
+  onAddToCart,
+}) => {
+  const [slides, setSlides] = useState(
+    Array.isArray(initialSlides) ? initialSlides : []
+  );
+  const [isLoading, setIsLoading] = useState(
+    externalLoading ?? !initialSlides?.length
+  );
   // Aktif slayt indeksi
   const [activeSlide, setActiveSlide] = useState(0);
+ // Slayt verileri 
+  useEffect(() => {
+    setIsLoading(true);
 
-  // Slayt verileri (image alanında tırnak olmadan import edilen değişkeni veriyoruz)
-  const slides = [
-    {
-      id: 1,
-      season: 'SUMMER 2020',
-      title: 'Vita Classic Product',
-      description:
-        'We know how large objects will act, We know how are objects will act, We know',
-      price: '$16.48',
-      image: classicProductImg,
-    },
-    {
-      id: 2,
-      season: 'SUMMER 2020',
-      title: 'Vita Classic Product',
-      description:
-        'We know how large objects will act, We know how are objects will act, We know',
-      price: '$16.48',
-      image: classicProductImg,
-    },
-  ];
+    const sourceSlides =
+      Array.isArray(initialSlides) && initialSlides.length > 0
+        ? initialSlides
+        : classicCarouselData;
 
+    setSlides(Array.isArray(sourceSlides) ? sourceSlides : []);
+    setIsLoading(false);
+  }, [initialSlides]);
+
+  useEffect(() => {
+    if (slides.length === 0) {
+      setActiveSlide(0);
+    } else if (activeSlide >= slides.length) {
+      setActiveSlide(0);
+    }
+  }, [slides, activeSlide]);
+
+  if (isLoading) {
+    return (
+      <section className="relative w-full min-h-[560px] md:min-h-[620px] bg-[#23856D] text-white flex items-center justify-center py-12">
+        <span className="text-sm font-medium tracking-[0.2px]">
+          Yükleniyor...
+        </span>
+      </section>
+    );
+  }
+
+  if (!slides.length) {
+    return null;
+  }
   // Önceki slayta geçer
   const handlePrev = () => {
     setActiveSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
@@ -39,30 +68,31 @@ const ClassicCarousel = ({ onAddToCart }) => {
     setActiveSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
   };
 
-  const currentSlide = slides[activeSlide];
+  const currentSlide = slides[activeSlide] ?? slides[0];
+  const imageSrc = currentSlide.imageUrl ?? currentSlide.image;
 
   return (
     <section className="relative w-full min-h-[560px] md:min-h-[620px] bg-[#23856D] text-white overflow-hidden flex items-center py-12">
-      {/* Ana içerik*/}
-      <div className="w-full max-w-[1050px] mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-12 items-center gap-8">
-        {/* Sol kolon: metinler, fiyat ve ADD TO CART butonu */}
-        <div className="md:col-span-6 flex flex-col items-start gap-6 pb-8 md:pb-12 z-10">
-          <span className="text-sm font-bold tracking-[0.2px] uppercase">
-            {currentSlide.season}
-          </span>
+       {/* Ana içerik*/}
+       <div className="w-full max-w-[1050px] mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-12 items-center gap-8">
+          {/* Sol kolon: metinler, fiyat ve ADD TO CART butonu */}
+          <div className="md:col-span-6 flex flex-col items-start gap-6 pb-8 md:pb-12 z-10">
+            <span className="text-sm font-bold tracking-[0.2px] uppercase">
+              {currentSlide.season}
+            </span>
 
-          <h2 className="text-4xl md:text-[58px] font-bold leading-[1.2] tracking-[0.2px]">
-            {currentSlide.title}
-          </h2>
+            <h2 className="text-4xl md:text-[58px] font-bold leading-[1.2] tracking-[0.2px]">
+              {currentSlide.title}
+            </h2>
 
           <p className="text-sm leading-5 tracking-[0.2px] text-white/90 max-w-[340px]">
             {currentSlide.description}
           </p>
-
+          
           {/* Fiyat ve sepete ekle aksiyonu */}
           <div className="flex flex-wrap items-center gap-8 pt-1">
             <span className="text-2xl font-bold tracking-[0.1px]">
-              {currentSlide.price}
+              {formatPrice(currentSlide.price)}
             </span>
 
             <button
@@ -74,12 +104,12 @@ const ClassicCarousel = ({ onAddToCart }) => {
             </button>
           </div>
         </div>
-
+        
         {/* Sağ kolon: ürün görseli */}
         <div className="md:col-span-6 flex justify-center md:justify-end items-center">
-          {currentSlide.image ? (
+          {imageSrc ? (
             <img
-              src={currentSlide.image}
+              src={imageSrc}
               alt={currentSlide.title}
               className="w-auto max-w-[340px] sm:max-w-[380px] md:max-w-[410px] max-h-[430px] md:max-h-[480px] object-contain"
             />
@@ -90,7 +120,7 @@ const ClassicCarousel = ({ onAddToCart }) => {
           )}
         </div>
       </div>
-
+      
       {/* Sol ok butonu */}
       <button
         type="button"
@@ -100,7 +130,7 @@ const ClassicCarousel = ({ onAddToCart }) => {
       >
         <ChevronLeft className="w-9 h-9 stroke-[1.5]" />
       </button>
-
+      
       {/* Sağ ok butonu */}
       <button
         type="button"
@@ -110,12 +140,12 @@ const ClassicCarousel = ({ onAddToCart }) => {
       >
         <ChevronRight className="w-9 h-9 stroke-[1.5]" />
       </button>
-
+      
       {/* Alt yatay çizgi göstergeleri */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-1 z-20">
         {slides.map((slide, index) => (
           <button
-            key={slide.id}
+            key={slide.id ?? index}
             type="button"
             onClick={() => setActiveSlide(index)}
             aria-label={`Slide ${index + 1}`}
