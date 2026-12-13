@@ -132,13 +132,7 @@ const Header = () => {
           >
             About
           </Link>
-          <Link
-            to="/blog"
-            onClick={() => setMobileMenuOpen(false)}
-            className="hover:text-[#252B42] transition-colors"
-          >
-            Blog
-          </Link>
+
           <Link
             to="/contact"
             onClick={() => setMobileMenuOpen(false)}
@@ -147,11 +141,11 @@ const Header = () => {
             Contact
           </Link>
           <Link
-            to="/pages"
+            to="/team"
             onClick={() => setMobileMenuOpen(false)}
             className="hover:text-[#252B42] transition-colors"
           >
-            Pages
+            Team
           </Link>
         </nav>
 
