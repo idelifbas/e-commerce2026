@@ -8,7 +8,7 @@ import ShopCardsPage from './pages/ShopCardsPage';
 import ProductListPage from './pages/ProductListPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import {
-  bestsellerProductsData as products,
+  bestsellerProductsData,
   editorsPickData as categories,
   productsData,
 } from './data/contentData';
@@ -27,6 +27,12 @@ const AppRoutes = () => {
     }
   };
 
+  // productsData'da kategori alanı bulunduğu için liste sayfasında onu kullanıyoruz
+  const shopProducts =
+    Array.isArray(productsData) && productsData.length > 0
+      ? productsData
+      : bestsellerProductsData;
+
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
@@ -37,7 +43,7 @@ const AppRoutes = () => {
       <Route
         path="/shop/:category"
         element={
-          <ProductListPage products={products} categories={categories} />
+          <ProductListPage products={shopProducts} categories={categories} />
         }
       />
       <Route
@@ -53,15 +59,15 @@ const AppRoutes = () => {
         path="/team" 
         element={<TeamPage />} 
       />
-            <Route 
+      <Route 
         path="/about" 
         element={<AboutPage />} 
       />
-
+      
     </Routes>
-    
 
-    
+
+
   );
 };
 
