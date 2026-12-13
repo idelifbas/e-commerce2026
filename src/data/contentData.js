@@ -280,3 +280,51 @@ export const contactPageData = {
     },
   ],
 };
+
+export const teamPageData = {
+  heading: "Meet Our Team",
+  description:
+    "Problems trying to resolve the conflict between the two major realms of Classical physics: Newtonian mechanics",
+  members: [
+    {
+      id: 1,
+      role: "Founder",
+      name: "Kristin Watson",
+      bio: "the quick fox jumps over the lazy dog",
+      avatarUrl: "https://images.unsplash.com/photo-1758876019673-704b039d405c?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      avatarBg: "#E5E7EB",
+    },
+    {
+      id: 2,
+      role: "Founder",
+      name: "Floyd Miles",
+      bio: "the quick fox jumps over the lazy dog",
+      avatarUrl: "https://plus.unsplash.com/premium_photo-1661541192869-f263a3d34a68?q=80&w=707&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      avatarBg: "#FACC15",
+    },
+    {
+      id: 3,
+      role: "Founder",
+      name: "Eleanor Pena",
+      bio: "the quick fox jumps over the lazy dog",
+      avatarUrl: "https://images.unsplash.com/photo-1758691737646-79dbce8e25fb?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      avatarBg: "#7DD3FC",
+    },
+    {
+      id: 4,
+      role: "Founder",
+      name: "Jane Cooper",
+      bio: "the quick fox jumps over the lazy dog",
+      avatarUrl: "https://images.unsplash.com/photo-1692643364123-3406d812e384?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      avatarBg: "#FBBF24",
+    },
+  ],
+};
+export const aboutPageData = {
+  eyebrow: "ABOUT COMPANY",
+  title: "ABOUT US",
+  description:
+    "We know how large objects will act, but things on a small scale",
+  ctaText: "Get Quote Now",
+  imageUrl: "https://plus.unsplash.com/premium_photo-1683121155720-36d1a0143217?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+};
