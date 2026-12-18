@@ -16,6 +16,7 @@ import {
 import ContactPage from './pages/ContactPage';
 import TeamPage from './pages/TeamPage';
 import AboutPage from './pages/AboutPage';
+import SignUpPage from './pages/SignUpPage';
 
 // useNavigate hook'u BrowserRouter içinde çalıştığı için rotaları ayrı bileşende tutuyoruz
 const AppRoutes = () => {
@@ -63,6 +64,8 @@ const AppRoutes = () => {
         path="/about" 
         element={<AboutPage />} 
       />
+
+      <Route path="/signup" element={<SignUpPage/>} />
       
     </Routes>
 
